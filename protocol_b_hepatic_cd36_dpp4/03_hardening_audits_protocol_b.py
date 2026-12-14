@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.join(ROOT_DIR, "scripts"))
 from structural_prep_utils import (
     BOILED_EGG_HIA, BOILED_EGG_BBB, point_in_boiled_egg_ellipse,
     clean_pdb_strict, prepare_receptor_pdbqt, shift_and_dock_vina,
-    hungarian_heavy_atom_rmsd, compute_admet_descriptors
+    hungarian_heavy_atom_rmsd, compute_admet_descriptors, resolve_vina_exe
 )
 
 RESULTS_DIR = os.path.join(PROT_B_DIR, "results")
@@ -43,7 +43,7 @@ NET_DIR = os.path.join(RESULTS_DIR, "network")
 STRUCT_DIR = os.path.join(ROOT_DIR, "structures")
 POSES_DPP4 = os.path.join(RESULTS_DIR, "poses", "DPP4_4A5S")
 LIG_PH74_DIR = os.path.join(PROT_B_DIR, "ligands", "pdbqt_pH74")
-VINA_EXE = os.path.join(ROOT_DIR, "scripts", "vina.exe")
+VINA_EXE = resolve_vina_exe(ROOT_DIR)
 
 
 def exact_auc_vec(pos, neg):
@@ -329,9 +329,11 @@ def step2_audit_dpp4_roc_benchmark():
 
 def step3_4a5s_altloc_and_multiseed():
     pdb_raw = os.path.join(STRUCT_DIR, "4A5S.pdb")
-    clean_b = os.path.join(STRUCT_DIR, "4A5S_DPP4_clean_altB.pdb")
+    runtime_rec_dir = os.path.join(RESULTS_DIR, "runtime_receptors")
+    os.makedirs(runtime_rec_dir, exist_ok=True)
+    clean_b = os.path.join(runtime_rec_dir, "4A5S_DPP4_clean_altB.pdb")
     rec_a = os.path.join(STRUCT_DIR, "4A5S_DPP4_pH74.pdbqt")
-    rec_b = os.path.join(STRUCT_DIR, "4A5S_DPP4_pH74_altB.pdbqt")
+    rec_b = os.path.join(runtime_rec_dir, "4A5S_DPP4_pH74_altB.pdbqt")
 
     clean_pdb_strict(pdb_raw, clean_b, chain_id="A", keep_altloc="B")
     ok_b = prepare_receptor_pdbqt(clean_b, rec_b, ph=7.4)
@@ -352,9 +354,19 @@ def step3_4a5s_altloc_and_multiseed():
     print(f"[STEP 3a] Fixed-pose Val546 A vs B check across {len(fixed_rows)} DPP-4 poses: min dist in B = {min_all_b:.3f} A | any < 2.2 A clash = {any_clash_b}")
 
     # Redock N7F-901 + key Tier 1 leads in 4A5S Conformer B (seed=42) + 3 seeds (42, 137, 2026) in Conformer A
-    box_4a5s = {"center_x": 14.14, "center_y": 35.87, "center_z": 54.84, "size_x": 22.0, "size_y": 22.0, "size_z": 22.0}
+    # Derive 4A5S N7F-901 centroid identically to run_protocol_b_pipeline.py so ligand centering matches exactly.
     tmp_dir = os.path.join(RESULTS_DIR, "poses", "audit_altloc_multiseed")
     os.makedirs(tmp_dir, exist_ok=True)
+    _tmp_cent = os.path.join(tmp_dir, "_tmp_4a5s_centroid.pdb")
+    _, c_dpp4 = clean_pdb_strict(pdb_raw, _tmp_cent, chain_id="A", het_resname="N7F", het_resseq="901", keep_altloc="A")
+    if os.path.exists(_tmp_cent):
+        os.remove(_tmp_cent)
+    box_4a5s = {
+        "center_x": float(c_dpp4[0]),
+        "center_y": float(c_dpp4[1]),
+        "center_z": float(c_dpp4[2]),
+        "size_x": 22.0, "size_y": 22.0, "size_z": 22.0
+    }
 
     targets = [
         ("N7F-901 (Crystal)", os.path.join(STRUCT_DIR, "N7F901_crystal_pH74.pdbqt"), os.path.join(POSES_DPP4, "N7F901_redocked_DPP4.pdbqt")),

@@ -4,7 +4,7 @@ Generates a clean, high-resolution, minimal-text Graphical Abstract (300 DPI PNG
 formatted for Springer Nature (In Silico Pharmacology) combining:
   - Left: 2D ACS-clean chemical depictions of flagship Tier 1A leads (Naringenin & Linagliptin/Teneligliptin)
   - Center: Ray-traced PyMOL 3D views of 4A5S (DPP-4 pocket) & 5LGD (CD36 hydrophobic tunnel)
-  - Right: Concise quantitative validation badges (N=60 ROC-AUC, 0.78 Ã… RMSD, PROPKA 3.5, OpenMM MD)
+  - Right: Concise quantitative validation badges (N=60 ROC-AUC, 0.78 Å RMSD, PROPKA 3.5, OpenMM MD)
 """
 import os
 import json
@@ -54,13 +54,13 @@ def fit_pymol_panel_preserve_aspect(png_path, box_w, box_h, pad=18):
 def main():
     df = pd.read_csv(os.path.join(RESULTS_DIR, "protocol_b_cd36_dpp4_complete_results.csv")).set_index("Compound")
     df_conv = pd.read_csv(os.path.join(RESULTS_DIR, "protocol_b_convergence_and_rmsd.csv"))
-    with open(os.path.join(RESULTS_DIR, "redocking_metrics.json")) as f:
+    with open(os.path.join(RESULTS_DIR, "redocking_metrics.json"), encoding="utf-8") as f:
         redock = json.load(f)
-    with open(os.path.join(ROOT_DIR, "results", "roc_summary_all.json")) as f:
+    with open(os.path.join(ROOT_DIR, "results", "roc_summary_all.json"), encoding="utf-8") as f:
         roc = json.load(f)["DPP4"]
-    with open(os.path.join(NET_DIR, "empirical_target_gap_report.json")) as f:
+    with open(os.path.join(NET_DIR, "empirical_target_gap_report.json"), encoding="utf-8") as f:
         gap = json.load(f)
-    with open(os.path.join(RESULTS_DIR, "propka_pka_audit_pH74.json")) as f:
+    with open(os.path.join(RESULTS_DIR, "propka_pka_audit_pH74.json"), encoding="utf-8") as f:
         pjson = json.load(f)
 
     n_roc = int(roc["N_Actives"]) + int(roc["N_Inactives"])
@@ -79,7 +79,7 @@ def main():
     has_md = os.path.exists(md_csv)
     md_ns = int(round(float(pd.read_csv(md_csv)["Production_ns"].iloc[0]))) if has_md else 0
 
-    # Canvas: 2400 x 1050 px @ 300 DPI (8.0 x 3.5 in â€” ideal TOC graphical abstract ratio)
+    # Canvas: 2400 x 1050 px @ 300 DPI (8.0 x 3.5 in — ideal TOC graphical abstract ratio)
     W, H = 2400, 1050
     canvas = Image.new("RGB", (W, H), (255, 255, 255))
     draw = ImageDraw.Draw(canvas)
@@ -149,9 +149,9 @@ def main():
 
     cards = [
         ("Empirical Target Gap", f"{emp_nodes} unspiked STRING hubs\nDPP4 = {dpp4_hits} hits | CD36 = {cd36_hits} hits", (240, 249, 255), (2, 132, 199)),
-        ("Benchmark Fidelity", f"N7F-901 RMSD = {redock['N7F_901_Hungarian_RMSD_A']:.3f} Ã…\nN={n_roc} ROC-AUC = {roc['ROC_AUC_Affinity']:.3f} (p={roc['MannWhitney_p_Affinity']:.4f})", (240, 253, 244), (22, 163, 74)),
-        ("Electrostatics & Physics", f"PROPKA 3.5: {cd36_flips}/{cd36_tot} CD36, {dpp4_flips}/{dpp4_tot} DPP-4\n" + (f"{md_ns} ns OpenMM MD + MM-GBSA" if has_md else f"Lead exh=8â†’16 drift â‰¤ {max_lead_drift:.2f} Ã…"), (245, 243, 255), (124, 58, 237)),
-        ("Dual Hypothesis (MASLD)", "â†“ Palmitate flux (CD36)\nâ†‘ Endogenous GLP-1 (DPP-4)\nâ†’ Ready for IC50 & SPR/ITC", (254, 242, 242), (220, 38, 38)),
+        ("Benchmark Fidelity", f"N7F-901 RMSD = {redock['N7F_901_Hungarian_RMSD_A']:.3f} Å\nN={n_roc} ROC-AUC = {roc['ROC_AUC_Affinity']:.3f} (p={roc['MannWhitney_p_Affinity']:.4f})", (240, 253, 244), (22, 163, 74)),
+        ("Electrostatics & Physics", f"PROPKA 3.5: {cd36_flips}/{cd36_tot} CD36, {dpp4_flips}/{dpp4_tot} DPP-4\n" + (f"{md_ns} ns OpenMM MD + MM-GBSA" if has_md else f"Lead exh=8→16 drift ≤ {max_lead_drift:.2f} Å"), (245, 243, 255), (124, 58, 237)),
+        ("Dual Hypothesis (MASLD)", "↓ Palmitate flux (CD36)\n↑ Endogenous GLP-1 (DPP-4)\n→ Ready for IC50 & SPR/ITC", (254, 242, 242), (220, 38, 38)),
     ]
     cy = 192
     for title_c, body_c, fc, ec in cards:
@@ -170,4 +170,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

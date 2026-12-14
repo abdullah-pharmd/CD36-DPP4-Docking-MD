@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
 
 from structural_prep_utils import (
     clean_pdb_strict, prepare_receptor_pdbqt, shift_and_dock_vina,
-    hungarian_heavy_atom_rmsd, compute_admet_descriptors
+    hungarian_heavy_atom_rmsd, compute_admet_descriptors, resolve_vina_exe
 )
 
 STRUCT_DIR = os.path.join(BASE_DIR, "structures")
@@ -39,7 +39,7 @@ SDF_DIR = os.path.join(LIG_DIR, "sdf")
 PDBQT_DIR = os.path.join(LIG_DIR, "pdbqt_pH68")
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 POSES_FFAR4 = os.path.join(RESULTS_DIR, "poses", "FFAR4")
-VINA_EXE = os.path.join(BASE_DIR, "scripts", "vina.exe")
+VINA_EXE = resolve_vina_exe(BASE_DIR)
 
 
 def parse_pdb_atoms_excl_h(pdb_path, chain, alt_keep):
@@ -164,9 +164,11 @@ def repair_protocol_a_admet_and_docking_csv():
 
 def audit_8g59_phe115_ab(df_admet):
     pdb_raw = os.path.join(STRUCT_DIR, "8G59.pdb")
-    clean_b = os.path.join(STRUCT_DIR, "8G59_FFAR4_clean_altB.pdb")
+    runtime_rec_dir = os.path.join(RESULTS_DIR, "runtime_receptors")
+    os.makedirs(runtime_rec_dir, exist_ok=True)
+    clean_b = os.path.join(runtime_rec_dir, "8G59_FFAR4_clean_altB.pdb")
     rec_a = os.path.join(STRUCT_DIR, "8G59_FFAR4_clean.pdbqt")
-    rec_b = os.path.join(STRUCT_DIR, "8G59_FFAR4_pH68_altB.pdbqt")
+    rec_b = os.path.join(runtime_rec_dir, "8G59_FFAR4_pH68_altB.pdbqt")
 
     n_b, c_tug = clean_pdb_strict(pdb_raw, clean_b, chain_id="R", het_resname="YN9", het_resseq="401", keep_altloc="B")
     ok_b = prepare_receptor_pdbqt(clean_b, rec_b, ph=6.8)

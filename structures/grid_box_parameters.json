@@ -1,6 +1,11 @@
 {
   "project": "CD36 + FFAR4 Dual-Target In-Silico Screening",
-  "software_protocol": "BioInfoX PyRx 0.8 / AutoDock Vina 1.2.5",
+  "software_protocol": "AutoDock Vina 1.2.7",
+  "docking_exhaustiveness": {
+    "protocol_a_primary_screen": 8,
+    "protocol_a_chembl5339_benchmark": 6,
+    "protocol_a_convergence_check": 12
+  },
   "receptors": [
     {
       "pdb_id": "5LGD",

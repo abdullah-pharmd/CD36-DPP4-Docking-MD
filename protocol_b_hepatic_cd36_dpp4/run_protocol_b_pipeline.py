@@ -27,7 +27,8 @@ sys.path.insert(0, os.path.join(ROOT_DIR, "scripts"))
 from structural_prep_utils import (
     clean_pdb_strict, prepare_receptor_pdbqt, prepare_ligand_pdbqt,
     shift_and_dock_vina, hungarian_heavy_atom_rmsd, compute_tunnel_radial_error,
-    analyze_pocket_interactions_3d, compute_admet_descriptors, extract_isomeric_smiles
+    analyze_pocket_interactions_3d, compute_admet_descriptors, extract_isomeric_smiles,
+    resolve_vina_exe
 )
 
 STRUCT_DIR = os.path.join(ROOT_DIR, "structures")
@@ -36,7 +37,7 @@ PDBQT_DIR = os.path.join(PROT_B_DIR, "ligands", "pdbqt_pH74")
 RESULTS_DIR = os.path.join(PROT_B_DIR, "results")
 POSES_CD36 = os.path.join(RESULTS_DIR, "poses", "CD36_5LGD")
 POSES_DPP4 = os.path.join(RESULTS_DIR, "poses", "DPP4_4A5S")
-VINA_EXE = os.path.join(ROOT_DIR, "scripts", "vina.exe")
+VINA_EXE = resolve_vina_exe(ROOT_DIR)
 
 for d in [SDF_DIR, PDBQT_DIR, RESULTS_DIR, POSES_CD36, POSES_DPP4]:
     os.makedirs(d, exist_ok=True)

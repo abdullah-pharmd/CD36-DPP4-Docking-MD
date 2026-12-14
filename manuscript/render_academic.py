@@ -554,19 +554,17 @@ def generate_academic_html(metadata, body, vancouver_refs, out_path, is_solo=Fal
     return out_path
 
 def render_pdf_with_chrome(html_path, pdf_path):
-    """Render HTML to PDF using Chrome Headless CLI."""
-    chrome_paths = [
-        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
-    ]
-    chrome_exe = None
-    for cp in chrome_paths:
-        if os.path.exists(cp):
-            chrome_exe = cp
-            break
-            
-    if not chrome_exe:
-        print("[ERROR] Chrome executable not found.")
+    """Render HTML to PDF using headless Chrome/Chromium from CHROME_EXE or PATH."""
+    import shutil
+    chrome_exe = (
+        os.environ.get("CHROME_EXE")
+        or shutil.which("google-chrome")
+        or shutil.which("chromium")
+        or shutil.which("chromium-browser")
+        or shutil.which("chrome")
+    )
+    if not chrome_exe or not os.path.exists(chrome_exe):
+        print("[INFO] Headless Chrome/Chromium not found on PATH (set CHROME_EXE to enable PDF export); skipping PDF.")
         return False
         
     cmd = [

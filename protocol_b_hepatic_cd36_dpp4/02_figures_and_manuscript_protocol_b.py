@@ -1580,13 +1580,21 @@ ol.refs {{ font-size: 8.0pt; padding-left: 0; list-style: none; }}
         f.write(html_str)
     print(f"[SUCCESS] Saved Protocol B HTML: {html_path}")
 
+    import shutil
     pdf_path = os.path.join(MANUSCRIPT_DIR, "CD36_DPP4_MASLD_GLP1_Manuscript_Solo_Author.pdf")
-    for cp in [r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]:
-        if os.path.exists(cp):
-            subprocess.run([cp, "--headless", "--disable-gpu", "--no-sandbox", "--run-all-compositor-stages-before-draw", f"--print-to-pdf={pdf_path}", f"file:///{html_path.replace(os.sep, '/')}"], capture_output=True)
-            if os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 1000:
-                print(f"[SUCCESS] Saved Protocol B PDF: {pdf_path} ({os.path.getsize(pdf_path)/1024:.1f} KB)")
-            break
+    chrome_exe = (
+        os.environ.get("CHROME_EXE")
+        or shutil.which("google-chrome")
+        or shutil.which("chromium")
+        or shutil.which("chromium-browser")
+        or shutil.which("chrome")
+    )
+    if chrome_exe and os.path.exists(chrome_exe):
+        subprocess.run([chrome_exe, "--headless", "--disable-gpu", "--no-sandbox", "--run-all-compositor-stages-before-draw", f"--print-to-pdf={pdf_path}", f"file:///{html_path.replace(os.sep, '/')}"], capture_output=True)
+        if os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 1000:
+            print(f"[SUCCESS] Saved Protocol B PDF: {pdf_path} ({os.path.getsize(pdf_path)/1024:.1f} KB)")
+    else:
+        print("[INFO] Headless Chrome/Chromium not found on PATH (set CHROME_EXE to enable PDF export); skipping PDF.")
     return html_path, pdf_path
 
 

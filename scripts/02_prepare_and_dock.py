@@ -12,7 +12,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from structural_prep_utils import (
     clean_pdb_strict, prepare_receptor_pdbqt, prepare_ligand_pdbqt,
-    shift_and_dock_vina, hungarian_heavy_atom_rmsd
+    shift_and_dock_vina, hungarian_heavy_atom_rmsd, resolve_vina_exe
 )
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,7 +22,7 @@ SDF_DIR = os.path.join(LIG_DIR, "sdf")
 PDBQT_DIR = os.path.join(LIG_DIR, "pdbqt_pH68")
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 POSES_DIR = os.path.join(RESULTS_DIR, "poses")
-VINA_EXE = os.path.join(BASE_DIR, "scripts", "vina.exe")
+VINA_EXE = resolve_vina_exe(BASE_DIR)
 
 os.makedirs(PDBQT_DIR, exist_ok=True)
 os.makedirs(os.path.join(POSES_DIR, "FFAR4"), exist_ok=True)

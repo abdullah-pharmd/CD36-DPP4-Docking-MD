@@ -20,10 +20,10 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from structural_prep_utils import prepare_ligand_pdbqt, shift_and_dock_vina
+from structural_prep_utils import prepare_ligand_pdbqt, shift_and_dock_vina, resolve_vina_exe
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VINA_EXE = os.path.join(BASE_DIR, "scripts", "vina.exe")
+VINA_EXE = resolve_vina_exe(BASE_DIR)
 BENCH_DIR = os.path.join(BASE_DIR, "results", "benchmark_poses")
 os.makedirs(BENCH_DIR, exist_ok=True)
 

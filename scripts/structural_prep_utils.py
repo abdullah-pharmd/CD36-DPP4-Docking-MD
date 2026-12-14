@@ -19,6 +19,41 @@ OBABEL_EXE = (
     or "obabel"  # install OpenBabel and put it on PATH, or set OBABEL_EXE
 )
 
+
+def resolve_vina_exe(root_dir=None):
+    """Resolves AutoDock Vina binary: VINA_EXE env -> PATH -> local scripts/vina.exe."""
+    env_exe = os.environ.get("VINA_EXE")
+    if env_exe and os.path.exists(env_exe):
+        return env_exe
+    on_path = shutil.which("vina") or shutil.which("vina.exe")
+    if on_path:
+        return on_path
+    if root_dir:
+        cand = os.path.join(root_dir, "scripts", "vina.exe")
+        if os.path.exists(cand):
+            return cand
+    return "vina"
+
+
+def _sanitize_pdbqt_file(path):
+    """Strips absolute directory paths from REMARK Name lines, removes 0x00 bytes, and enforces LF."""
+    if not os.path.exists(path):
+        return
+    raw = open(path, "rb").read()
+    lines = raw.replace(b"\r\n", b"\n").splitlines()
+    out_lines = []
+    for ln in lines:
+        if ln.strip(b"\x00") == b"" and ln != b"":
+            continue
+        ln = ln.replace(b"\x00", b"")
+        if ln.startswith(b"REMARK  Name = "):
+            val = ln[len(b"REMARK  Name = "):].decode("utf-8", errors="ignore").strip()
+            base = os.path.basename(val.replace("\\", "/"))
+            ln = f"REMARK  Name = {base}".encode("utf-8")
+        out_lines.append(ln)
+    with open(path, "wb") as f_out:
+        f_out.write(b"\n".join(out_lines) + b"\n")
+
 # Exact published Daina & Zoete (ChemMedChem 2016, 11:1117-1121; PMC5089604) BOILED-Egg ellipses:
 # R plotrix::draw.ellipse(x0, y0, a, b, angle_deg, deg=TRUE) in (TPSA, WLOGP) space.
 BOILED_EGG_HIA = {"x0": 71.051, "y0": 2.292, "a": 142.081 / 2.0, "b": 8.740 / 2.0, "angle_deg": -1.031325}
@@ -95,6 +130,7 @@ def prepare_receptor_pdbqt(clean_pdb, rec_pdbqt, ph=7.4):
     """Converts cleaned PDB chain to rigid PDBQT with physiological polar HD donors."""
     cmd = [OBABEL_EXE, clean_pdb, "-O", rec_pdbqt, "-p", str(ph), "-xr"]
     subprocess.run(cmd, capture_output=True, text=True)
+    _sanitize_pdbqt_file(rec_pdbqt)
     return os.path.exists(rec_pdbqt) and os.path.getsize(rec_pdbqt) > 100
 
 
@@ -105,6 +141,7 @@ def prepare_ligand_pdbqt(sdf_or_pdb_in, lig_pdbqt, ph=7.4):
     """
     cmd = [OBABEL_EXE, sdf_or_pdb_in, "-O", lig_pdbqt, "-d", "-p", str(ph)]
     subprocess.run(cmd, capture_output=True, text=True)
+    _sanitize_pdbqt_file(lig_pdbqt)
     return os.path.exists(lig_pdbqt) and os.path.getsize(lig_pdbqt) > 100
 
 
@@ -120,15 +157,18 @@ def shift_and_dock_vina(vina_exe, rec_pdbqt, lig_pdbqt, out_pdbqt, box, exhausti
         return []
     shift = np.array([box["center_x"], box["center_y"], box["center_z"]]) - np.mean(coords, axis=0)
     prep = out_pdbqt.replace(".pdbqt", "_prep.pdbqt")
-    with open(prep, "w", encoding="utf-8") as f:
+    # Write LF-only lines: AutoDock Vina v1.2.7 on Windows emits a line of 0x00
+    # null bytes after TORSDOF when fed CRLF-terminated ligand PDBQT files.
+    with open(prep, "w", encoding="utf-8", newline="\n") as f:
         for l in lines:
-            if l.startswith(("ATOM", "HETATM")):
-                x = float(l[30:38]) + shift[0]
-                y = float(l[38:46]) + shift[1]
-                z = float(l[46:54]) + shift[2]
-                f.write(l[:30] + f"{x:8.3f}{y:8.3f}{z:8.3f}" + l[54:])
+            l_clean = l.replace("\r", "").replace("\x00", "")
+            if l_clean.startswith(("ATOM", "HETATM")):
+                x = float(l_clean[30:38]) + shift[0]
+                y = float(l_clean[38:46]) + shift[1]
+                z = float(l_clean[46:54]) + shift[2]
+                f.write(l_clean[:30] + f"{x:8.3f}{y:8.3f}{z:8.3f}" + l_clean[54:])
             else:
-                f.write(l)
+                f.write(l_clean)
 
     cmd = [
         vina_exe,
@@ -149,6 +189,16 @@ def shift_and_dock_vina(vina_exe, rec_pdbqt, lig_pdbqt, out_pdbqt, box, exhausti
     res = subprocess.run(cmd, capture_output=True, text=True)
     if os.path.exists(prep):
         os.remove(prep)
+    if os.path.exists(out_pdbqt):
+        raw_out = open(out_pdbqt, "rb").read()
+        if b"\x00" in raw_out or b"\r\n" in raw_out:
+            cleaned_lines = [
+                ln for ln in raw_out.replace(b"\r\n", b"\n").splitlines()
+                if ln.strip(b"\x00") != b"" or ln == b""
+            ]
+            cleaned = b"\n".join(ln.replace(b"\x00", b"") for ln in cleaned_lines) + b"\n"
+            with open(out_pdbqt, "wb") as f_out:
+                f_out.write(cleaned)
 
     modes = []
     in_table = False

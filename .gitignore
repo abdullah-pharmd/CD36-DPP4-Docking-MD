@@ -11,3 +11,13 @@ manuscript/*.docx
 manuscript/*.pdf
 manuscript/*.html
 protocol_b_hepatic_cd36_dpp4/manuscript/
+protocol_b_hepatic_cd36_dpp4/supplementary/Graphical_Abstract_300dpi.tiff
+results/runtime_receptors/
+protocol_b_hepatic_cd36_dpp4/results/runtime_receptors/
+protocol_b_hepatic_cd36_dpp4/reproduced_submitted/
+
+# Private/local directories (physically moved outside repository to Documents/Private/)
+freelance_engine/
+applications/
+private_reference_archive/
+
