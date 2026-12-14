@@ -246,6 +246,18 @@ def generate_fig9_hypothesis(d, out_path):
     return out_path
 
 
+TABLE_S7_FOOTNOTE = (
+    "Footnote: The archived protocol_b_altloc_and_multiseed_audit.csv (source of this table) was produced with the "
+    "rounded 4A5S box center. The unified centroid now computed in 03_hardening_audits_protocol_b.py gives "
+    "-10.712 kcal/mol for N7F-901 altA_seed42 instead of -10.646 kcal/mol (shown as -10.65 in the CSV). "
+    "This table was not regenerated and the docking was not rerun."
+)
+
+
+def add_table_s7_footnote(ws):
+    ws.cell(row=ws.max_row + 2, column=1, value=TABLE_S7_FOOTNOTE)
+
+
 def build_public_supplementary_xlsx(d):
     out_x = os.path.join(SUPP_DIR, "04_Supplementary_Tables.xlsx")
     now_utc = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
@@ -262,6 +274,7 @@ def build_public_supplementary_xlsx(d):
         d["md_df"].to_excel(writer, sheet_name=f"S9_{s_md_ns}ns_OpenMM_MD_MMGBSA", index=False)
 
     wb = openpyxl.load_workbook(out_x)
+    add_table_s7_footnote(wb["S7_4A5S_AltLocB_3Seed_Audit"])
     wb.properties.creator = "Muhammad Abdullah Khan"
     wb.properties.lastModifiedBy = "Muhammad Abdullah Khan"
     wb.properties.title = "Supplementary Data Workbook (9 Sheets): Hepatic CD36 and DPP-4 Structure-Based Study"
