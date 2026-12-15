@@ -28,7 +28,7 @@
 | **PoseBusters DOCK Pass Rate** | **`400 / 400` (`100.00%`)** |
 | **PoseBusters ALL Pass Rate (incl. chirality)** | **`399 / 400` (`99.75%`)** |
 | **Selected Pose Source Breakdown** | `boltz2_v2`: `247` \| `holo_mcs_tether`: `79` \| `boltz2_v1`: `74` |
-| **Matched Subset (`Tanimoto >= 0.40`, `n = 310`)** | Median MCS core RMSD = **`0.63 A`** \| `<= 1.5 A`: **`227 / 310` (`73.2%`)** |
+| **Blind Result (organisers' scoring, live leaderboard, about half of the ligands)** | `49%` pose success (`98 / 200` scored ligands), `99.0%` PoseBusters-valid (`198 / 200`), LDDT-PLI `0.6935`, BiSyRMSD `2.9955 A`. Submissions closed on 16 Dec 2026 and the final leaderboard (all 400 ligands) had not been released when this was written (17 Dec 2026), so no final rank is given. At the last live reading before close (16 Dec 2026) the entry was `76 of 101`. |
 | **Mean Boltz-2 Confidence Metrics** | `confidence_score = 0.9589`, `ligand_iptm = 0.9752`, `iptm = 0.9748`, `ptm = 0.9804` |
 | **LOPO 2025 RCSB Crystal Benchmark (`n = 14`, standalone tether-only)** | `3 / 14` (`21.4%`) `< 1.5 A` + PB (e.g., `9RM6`: `0.301 A`, `7I9S`: `0.499 A`, `7HOO`: `1.105 A`; median `2.31 A`; failed/clashing tethers are automatically rejected by the PoseBusters gate in favor of co-folded Boltz-2 v2 poses) |
 
@@ -38,3 +38,7 @@
 - [`openbind_v2_eval.py`](./openbind_v2_eval.py) — Parallel PoseBusters + Holo-MCS hybrid selector, LOPO crystal benchmark, and official submission packager.
 - [`v2_selected.csv`](./v2_selected.csv) — Per-ligand selection audit across all 400 blinded ligands.
 - [`lopo_2025_benchmark.csv`](./lopo_2025_benchmark.csv) — Leave-One-PDB-Out 2025 RCSB crystal benchmark table.
+
+## 4. Reproducibility note (added 2026-12-16)
+
+`openbind_v2_eval.py` cannot be run from this repository as published. It imports `openbind_core` and `openbind_eval`, and (inside the packaging step) the organisers' `structure_validation`; none of these three modules is published here. `openbind_v2_core.py`, `v2_selected.csv` and `lopo_2025_benchmark.csv` are published. The submitted selection is recorded per ligand in `v2_selected.csv`; the per-sample Boltz-2 structures it was chosen from are not published.

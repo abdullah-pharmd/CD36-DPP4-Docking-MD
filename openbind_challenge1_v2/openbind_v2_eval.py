@@ -1,3 +1,14 @@
+# DEPENDENCY NOTICE (added 2026-12-16): this script cannot be run from this repository as published.
+# It imports three modules that are NOT published here:
+#   - openbind_core        (is_ligand_done)
+#   - openbind_eval        (evaluate_pdb_posebusters, split_complex_pdb)
+#   - structure_validation (validate_structure_submission): the organisers' validator, imported inside
+#     package_validate_and_report_v2() from a "validation" folder under drive_root, not from this repository
+# openbind_v2_core.py, which is also imported, IS published in this directory.
+# Without those modules the imports fail with ModuleNotFoundError.
+# The selection that was submitted is recorded per ligand in v2_selected.csv; the per-sample Boltz-2
+# structures it was chosen from are not published either.
+
 """OpenBind Blind Challenge 1 v2 Evaluation, Holo-MCS Guided Refinement & Hybrid Selection:
 1. Aligns public RCSB ZIKV NS2B-NS3 holo co-crystal ligands into the canonical 29HN closed-state frame.
 2. Evaluates all 15 Boltz-2 co-folded samples per ligand (5 cached v1 + 10 new v2 forced-29HN + pocket)
