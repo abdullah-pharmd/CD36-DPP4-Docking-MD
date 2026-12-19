@@ -22,6 +22,8 @@
 
 ## 2. Quantitative Validation & Submission Metrics
 
+Update, 19 December 2026. The blind result quoted below was read from the live leaderboard before the close. The OpenBind final leaderboard result is 47.5% pose success (190/400), with 398/400 poses passing PoseBusters validity, LDDT-PLI 0.6835, BiSyRMSD 3.0423 A, and rank 44 of 56 entries (51 teams and 5 organiser baselines).
+
 | Metric | Result |
 | :--- | :--- |
 | **Official `validate_structure_submission`** | **PASS (`0` errors / 400 PDBs)** |
