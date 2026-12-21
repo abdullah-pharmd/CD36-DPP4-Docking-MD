@@ -47,7 +47,7 @@ Install pinned Python dependencies from `requirements.txt`, along with OpenBabel
 **Manuscript version reproduced by this repository:** `protocol_b_hepatic_cd36_dpp4/04_reproduce_submitted_figures_and_tables.py` reproduces all **9 figures (Figures 1–9)**, **6 tables (Tables 1–6)**, and the **9-sheet Supplementary Data Workbook (`04_Supplementary_Tables.xlsx`)** corresponding to the submitted *In Silico Pharmacology* manuscript (`e5855479-0e67-427a-a1f1-f43c0e3fc982`). `protocol_b_hepatic_cd36_dpp4/02_figures_and_manuscript_protocol_b.py` regenerates the base static docking figures (Figures 1–5 and pre-MD Figures 6–7) and the earlier pre-MD Solo-Author summary report.
 
 ```bash
-git clone https://github.com/abdullah-pharmd/CD36-FFAR4-GLP1-Discovery.git && cd CD36-FFAR4-GLP1-Discovery
+git clone https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD.git && cd CD36-DPP4-Docking-MD
 pip install -r requirements.txt
 
 # 1. Re-run N=60 PubChem BioAssay bootstrap/scaffold & Val546 altLoc B / 3-seed audits

@@ -1365,7 +1365,7 @@ def render_docx(art, figs, m, tables, title, abstract, sec1, sec2, sec3):
     p_corr = doc.add_paragraph()
     p_corr.paragraph_format.space_before = Pt(0)
     p_corr.paragraph_format.space_after = Pt(6)
-    rco = p_corr.add_run("* Correspondence: abdullah.khan.pharmd@gmail.com | GitHub: https://github.com/abdullah-pharmd/CD36-FFAR4-GLP1-Discovery")
+    rco = p_corr.add_run("* Correspondence: abdullah.khan.pharmd@gmail.com | GitHub: https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD")
     rco.font.size = Pt(8.8)
     rco.font.color.rgb = RGBColor(71, 85, 105)
 
@@ -1550,7 +1550,7 @@ ol.refs {{ font-size: 8.0pt; padding-left: 0; list-style: none; }}
 <h1 class="title">{html.escape(title)}</h1>
 <div class="meta"><strong>Muhammad Abdullah Khan<sup>1*</sup></strong><br>
 <sup>1</sup> Department of Pharmaceutics, Faculty of Pharmaceutical Sciences, Government College University Faisalabad (GCUF), Faisalabad 38000, Pakistan<br>
-* Correspondence: abdullah.khan.pharmd@gmail.com | GitHub: https://github.com/abdullah-pharmd/CD36-FFAR4-GLP1-Discovery</div>
+* Correspondence: abdullah.khan.pharmd@gmail.com | GitHub: https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD</div>
 <div class="abs-box"><h3>Abstract</h3>{abs_html}</div>
 <h2>1. Introduction</h2>{s1_html}
 <h2>2. Materials and Methods</h2>{"".join(s2_parts)}

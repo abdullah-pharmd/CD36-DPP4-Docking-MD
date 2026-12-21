@@ -211,7 +211,7 @@ By auditing `Phe115` Conformer A/B rotamer sensitivity, salivary `pH 6.8` recept
 Conducted at Government College University Faisalabad (GCUF) with open-source toolchains and zero external funding. The authors declare no competing interests.
 
 ### Data & Code Availability {.unnumbered}
-All Python scripts, `altLoc`-clean PDB/PDBQT receptors, ChEMBL/OpenTargets/STRING API CSV outputs, ROC benchmark poses, and manuscripts are publicly available at https://github.com/abdullah-pharmd/CD36-FFAR4-GLP1-Discovery and via `abdullah.khan.pharmd@gmail.com`.
+All Python scripts, `altLoc`-clean PDB/PDBQT receptors, ChEMBL/OpenTargets/STRING API CSV outputs, ROC benchmark poses, and manuscripts are publicly available at https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD and via `abdullah.khan.pharmd@gmail.com`.
 
 # References {.unnumbered}
 

@@ -197,7 +197,7 @@ def parse_qmd(qmd_path, bib_entries, is_solo=False):
             "### Conflicts of Interest {.unnumbered}\n"
             "The author declares no competing financial or non-financial interests.\n\n"
             "### Data & Code Availability {.unnumbered}\n"
-            "All Python scripts, RDKit chemical curation pipelines, STRING network datasets, receptor PDB/PDBQT files, docked ligand poses (.pdbqt), and structural contact tables are publicly available on GitHub at https://github.com/abdullah-pharmd/CD36-FFAR4-GLP1-Discovery and from the corresponding author (abdullah.khan.pharmd@gmail.com) upon request."
+            "All Python scripts, RDKit chemical curation pipelines, STRING network datasets, receptor PDB/PDBQT files, docked ligand poses (.pdbqt), and structural contact tables are publicly available on GitHub at https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD and from the corresponding author (abdullah.khan.pharmd@gmail.com) upon request."
         )
         body = re.sub(r'# 6\. Declarations.*?(?=\n# References|\Z)', f"# 6. Declarations {{.unnumbered}}\n\n{solo_declarations}\n\n", body, flags=re.DOTALL)
     else:
