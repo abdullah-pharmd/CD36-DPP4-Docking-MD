@@ -2,7 +2,7 @@
 01_prepare_md_input_bundle.py
 Prepares bond-order-verified, pH 7.4 protonated 3D SDF complexes directly from Model 1
 docked Vina PDBQTs (0.000 Å heavy-atom deviation from docked poses) and packs all inputs
-into protocol_b_md_inputs.zip for 1-click 100 ns explicit-water OpenMM MD + MM-GBSA
+into protocol_b_md_inputs.zip for 1-click 50 ns explicit-water OpenMM MD + MM-GBSA
 execution on Google Colab Pro (L4 / A100 GPU).
 """
 import os

@@ -1,7 +1,7 @@
 """
 02_generate_colab_notebook.py
 Generates a clean, self-contained, checkpointed Google Colab Pro Jupyter Notebook
-(ProtocolB_OpenMM_100ns_MD_MMGBSA.ipynb) for running explicit-water OpenMM MD
+(ProtocolB_OpenMM_50ns_MD_MMGBSA.ipynb) for running explicit-water OpenMM MD
 (AMBER ff14SB + TIP3P + OpenFF Sage 2.2.0 + AmberTools AM1-BCC) and native OBC2 MM-GBSA
 across all 8 Protocol B hepatic CD36 (5LGD) and vascular DPP-4 (4A5S) complexes.
 
@@ -14,7 +14,7 @@ import os
 import json
 
 COLAB_DIR = os.path.dirname(os.path.abspath(__file__))
-NB_PATH = os.path.join(COLAB_DIR, "ProtocolB_OpenMM_100ns_MD_MMGBSA.ipynb")
+NB_PATH = os.path.join(COLAB_DIR, "ProtocolB_OpenMM_50ns_MD_MMGBSA.ipynb")
 
 
 def md_cell(text):
