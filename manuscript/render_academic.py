@@ -216,7 +216,7 @@ def parse_qmd(qmd_path, bib_entries, is_solo=False):
             "title": "Structure-Based Identification of Lingual FFAR4 (GPR120) Agonists and Reversible CD36 Lipid-Chaperone Modulators to Sustain Endogenous GLP-1 Secretion: Integrated Empirical Network Pharmacology, Deterministic Salivary-pH Docking, ChEMBL ROC-AUC Benchmarking, and Ligand-Efficiency Filtering",
             "authors": _co_authors,
             "affiliations": [
-                "Department of Pharmacy, Faculty of Pharmaceutical Sciences, Government College University Faisalabad (GCUF), Allama Iqbal Road, 38000 Faisalabad, Pakistan"
+                "Department of Pharmaceutics, Faculty of Pharmaceutical Sciences, Government College University Faisalabad (GCUF), Allama Iqbal Road, 38000 Faisalabad, Pakistan"
             ],
             "correspondence": _co_correspondence,
             "keywords": [
@@ -304,7 +304,7 @@ def generate_academic_html(metadata, body, vancouver_refs, out_path, is_solo=Fal
     
     keywords_html = "".join([f'<span class="keyword-badge">{kw}</span>' for kw in metadata["keywords"]])
     
-    badge_text = "Sole Author Edition | Independent Research" if is_solo else "Faculty Research Article | Peer-Reviewed Open Access"
+    badge_text = "Sole Author Edition | Unpublished draft" if is_solo else "Co-author edition | Unpublished draft, not peer reviewed"
     
     full_html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -522,7 +522,7 @@ def generate_academic_html(metadata, body, vancouver_refs, out_path, is_solo=Fal
 <body>
     <div class="article-container">
         <div class="journal-header">
-            <div class="journal-title">Journal of Biomolecular Structure & Dynamics | Research Article</div>
+            <div class="journal-title">Unpublished manuscript draft | not peer reviewed</div>
             <div class="article-type">{badge_text}</div>
         </div>
         
