@@ -1,6 +1,6 @@
 # Hepatic CD36 and Vascular DPP-4 Structure-Based Drug Discovery
 
-[![CI](https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
+[![CI](https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25749076.svg)](https://doi.org/10.5281/zenodo.25749076)
 
 **Author:** Muhammad Abdullah Khan ([ORCID: 0009-0009-8867-6526](https://orcid.org/0009-0009-8867-6526))  
 **Affiliation:** Department of Pharmaceutics, Faculty of Pharmaceutical Sciences, Government College University Faisalabad, Pakistan  
