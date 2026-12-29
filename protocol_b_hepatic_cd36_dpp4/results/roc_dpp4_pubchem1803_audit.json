@@ -145,6 +145,38 @@
       "Top12_Boundary_Tie": true,
       "EF10pct": 0.333,
       "EF20pct": 0.333
+    },
+    "Baseline_Low_TPSA": {
+      "ROC_AUC": 0.6456,
+      "Bootstrap_95CI": [
+        0.4989,
+        0.7806
+      ],
+      "PR_AUC": 0.5975,
+      "MannWhitney_p_one_sided": 0.026801,
+      "MannWhitney_p_two_sided": 0.053602,
+      "Top6_Actives": 3,
+      "Top6_Boundary_Tie": false,
+      "Top12_Actives": 9,
+      "Top12_Boundary_Tie": false,
+      "EF10pct": 1.0,
+      "EF20pct": 1.5
+    },
+    "Baseline_Low_RotB": {
+      "ROC_AUC": 0.7872,
+      "Bootstrap_95CI": [
+        0.6722,
+        0.8867
+      ],
+      "PR_AUC": 0.7633,
+      "MannWhitney_p_one_sided": 4.2775e-05,
+      "MannWhitney_p_two_sided": 8.5551e-05,
+      "Top6_Actives": 6,
+      "Top6_Boundary_Tie": true,
+      "Top12_Actives": 12,
+      "Top12_Boundary_Tie": true,
+      "EF10pct": 2.0,
+      "EF20pct": 2.0
     }
   },
   "Paired_Bootstrap_Diffs": {
@@ -181,20 +213,22 @@
       "Prob_Vina_Greater": 0.9524
     },
     "Vina_minus_Baseline_TPSA": {
-      "Delta_AUC": 0.3317,
+      "Delta_AUC": 0.0405,
       "Paired_Bootstrap_95CI": [
-        0.1294,
-        0.5233
+        -0.1528,
+        0.2344
       ],
-      "Prob_Vina_Greater": 0.999
+      "Prob_Vina_Greater": 0.6573,
+      "Direction_Note": "Computed in the informative direction (-TPSA, lower TPSA predicts activity, ROC-AUC = 0.6456; 20,000 stratified resamples, seed 42)."
     },
     "Vina_minus_Baseline_RotB": {
-      "Delta_AUC": 0.4733,
+      "Delta_AUC": -0.1011,
       "Paired_Bootstrap_95CI": [
-        0.2539,
-        0.6728
+        -0.2317,
+        0.0222
       ],
-      "Prob_Vina_Greater": 1.0
+      "Prob_Vina_Greater": 0.0549,
+      "Direction_Note": "Computed in the informative direction (-RotB, fewer rotatable bonds predicts activity, ROC-AUC = 0.7872; 20,000 stratified resamples, seed 42)."
     }
   },
   "Gate_Confusion_Matrices": {
