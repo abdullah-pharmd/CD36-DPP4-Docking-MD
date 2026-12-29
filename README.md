@@ -1,18 +1,20 @@
 # Hepatic CD36 and Vascular DPP-4 Structure-Based Drug Discovery
 
+[![CI](https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
+
 **Author:** Muhammad Abdullah Khan ([ORCID: 0009-0009-8867-6526](https://orcid.org/0009-0009-8867-6526))  
-**Affiliation:** Department of Pharmaceutics, Faculty of Pharmaceutical Sciences, Government College University Faisalabad (GCUF), Faisalabad 38000, Pakistan  
+**Affiliation:** Department of Pharmaceutics, Faculty of Pharmaceutical Sciences, Government College University Faisalabad, Pakistan  
 **Contact:** abdullah.khan.pharmd@gmail.com  
 
-## Overview
+This repository tests whether 24 clinical gliptins, hepatoprotective phytochemicals, and crystallographic controls can be prioritized against human vascular DPP-4 (PDB: 4A5S, 1.62 Å) and an exploratory hepatic CD36 lipid-tunnel arm (PDB: 5LGD, 2.07 Å) at plasma pH 7.4 using open-source docking, PROPKA 3.5 protonation checks, and 8 × 50 ns single-run OpenMM 8 molecular dynamics.
 
-This repository archives the code, prepared structures, docked poses, continuum electrostatic logs, benchmarking tables, and explicit-water molecular dynamics outputs supporting the computational pharmacology manuscript:
+![Graphical Abstract](protocol_b_hepatic_cd36_dpp4/supplementary/Graphical_Abstract_300dpi.png)
 
-> *Structure-Based Prioritization and 50 ns Molecular Dynamics Evaluation of Putative Hepatic CD36 Lipid-Tunnel and Non-Covalent DPP-4 Dual-Target Ligands at Plasma pH 7.4* (submitted to *In Silico Pharmacology*, Springer Nature; Manuscript ID `e5855479-0e67-427a-a1f1-f43c0e3fc982`).
+- **DPP-4 retrospective benchmark (N = 60, PubChem GeneID: 1803):** ranking solely by fewer rotatable bonds gives ROC-AUC 0.787 (1 − 0.2128; 95% CI 0.672–0.887) and beats AutoDock Vina (ROC-AUC 0.686, 95% CI 0.546–0.813; informative-direction paired ΔAUC = −0.101, 95% CI −0.232 to +0.022), so the Vina score should not be read as evidence of a binding-specific signal.
+- **CD36 retrospective benchmark and redocking controls:** native N7F-901 redocks into DPP-4 at 0.780 Å RMSD, whereas palmitate fails the 2.0 Å criterion in CD36 (3.098 Å; 8.281 Å exhaustiveness shift) and the N = 26 PubChem AID 590162 benchmark yields strict-split Vina ROC-AUC 0.614 (95% CI 0.300–0.886, p = 0.237), leaving the CD36 arm unvalidated.
+- **Single-run 400 ns MD and OpenBind entry:** across eight single-run 50 ns OpenMM trajectories (no replicates), CD36–Linagliptin (1.69 ± 0.25 Å) and DPP-4–Naringenin (2.78 ± 0.30 Å, compared with native N7F-901 at 3.28 ± 0.42 Å) showed the lowest ligand drift; `openbind_challenge1_v2/` archives the OpenADMET × OpenBind Blind Challenge 1 entry (`47.5%` pose success, `190/400`, `398/400` PoseBusters-valid, rank `44` of `56` entries on the final board, closed 16 December 2026, ahead of the organisers' Boltz-2 baseline at `28.7%`, rank `48`).
 
-The study evaluates 24 clinical gliptins, hepatoprotective phytochemicals, and native crystallographic controls against human soluble CD36 (PDB: 5LGD, 2.07 Å) and human DPP-4 (PDB: 4A5S, 1.62 Å) at physiological plasma pH 7.4. The workflow separates empirical single-protein ChEMBL/Open Targets/STRING v12.0 network enrichment from hypothesis-driven bridge graphs, checks pocket micro-pKa states with continuum PROPKA 3.5, evaluates AutoDock Vina v1.2.7 via symmetry-corrected redocking, alternate-rotamer/multi-seed stability checks, and size-matched retrospective benchmarks (N = 60 PubChem DPP-4; N = 26 PubChem AID 590162 CD36), applies exact Daina–Zoete BOILED-Egg and transporter-aware pharmacokinetic gating, and tests dynamic pose retention in eight 50 ns explicit-water OpenMM 8 molecular dynamics simulations (eight different complexes, one run each, 400 ns in total, no replicates) with end-point OBC2 MM-GBSA rescoring.
-
-All results in this repository represent falsifiable dry-lab hypotheses awaiting experimental biochemical and cellular validation.
+**Manuscript status:** submitted to *In Silico Pharmacology*, under review (status as of 29 December 2026). All results in this repository are falsifiable dry-lab hypotheses awaiting experimental biochemical and cellular validation.
 
 ## Repository Structure
 
@@ -21,7 +23,7 @@ All results in this repository represent falsifiable dry-lab hypotheses awaiting
 | `protocol_b_hepatic_cd36_dpp4/` | Primary hepatic CD36 (5LGD) and vascular DPP-4 (4A5S) plasma pH 7.4 docking pipeline, PROPKA 3.5 logs, N = 60 PubChem BioAssay validation, Val546 altLoc B and 3-seed audits, docked PDBQT poses, PyMOL sessions, and figure generation scripts. |
 | `protocol_b_hepatic_cd36_dpp4/colab_md/` | Input bundles, OpenMM 8 / OpenFF Sage 2.2.0 / AmberTools simulation notebooks, RMSD/RMSF/H-bond/water-bridge logs, and OBC2 MM-GBSA summaries for all 8 × 50 ns trajectories. |
 | `protocol_b_hepatic_cd36_dpp4/supplementary/` | Complete 9-sheet Supplementary Data Workbook (`04_Supplementary_Tables.xlsx`, including Sheet `S8_N26_CD36_PubChem590162_Pool` and Sheet `S9_50ns_OpenMM_MD_MMGBSA`), Graphical Abstract (`Graphical_Abstract_300dpi.png`), and figure generation script (`02_generate_graphical_abstract.py`). |
-| `openbind_challenge1_v2/` | OpenADMET × OpenBind Blind Challenge 1 (v2 hybrid Boltz-2 + PoseBusters + Kabsch holo-analog tethering on ZIKV NS2B-NS3 `PDB: 29HN`; `47.5%` pose success (`190/400`), `398/400` poses PoseBusters-valid, rank `44` of `56` entries (51 teams and 5 organiser baselines), final leaderboard after the `16 Dec 2026` close, `2,020`-sample confidence-paradox audit, `METHOD_REPORT_V2.md`). |
+| `openbind_challenge1_v2/` | OpenADMET × OpenBind Blind Challenge 1 (v2 hybrid Boltz-2 + PoseBusters + Kabsch holo-analog tethering on ZIKV NS2B-NS3 `PDB: 29HN`; `47.5%` pose success (`190/400`), `398/400` poses PoseBusters-valid, rank `44` of `56` entries (51 teams and 5 organiser baselines), final board, closed `16 December 2026`, `2,020`-sample confidence-paradox audit, `METHOD_REPORT_V2.md`). |
 | `scripts/` | Shared structural preparation utilities (`structural_prep_utils.py`, strict alternate-conformation cleaning, Hungarian heavy-atom RMSD, exact BOILED-Egg geometry) and companion salivary pH 6.8 FFAR4 (8G59) / CD36 (5LGD) conformer-sensitivity scripts (`07_audit_8g59_phe115_and_fix_admet.py`). |
 | `structures/`, `ligands/`, `results/` | Cleaned receptor structures, protonated ligand libraries, and backing CSV/JSON outputs for the shared structural utilities and companion FFAR4/CD36 sensitivity dataset. |
 
@@ -42,18 +44,30 @@ The root `scripts/` and `results/` folders also archive an exploratory structura
 
 ## Reproducibility
 
-Install pinned Python dependencies from `requirements.txt`, along with OpenBabel (`obabel` on `PATH` or via `OBABEL_EXE`) and AutoDock Vina v1.2.7 (`vina` on `PATH` or `scripts/vina.exe`):
+Install pinned Python dependencies from `requirements.txt`, along with OpenBabel (`obabel`) and AutoDock Vina v1.2.7 (`vina`).
 
-**Manuscript version reproduced by this repository:** `protocol_b_hepatic_cd36_dpp4/04_reproduce_submitted_figures_and_tables.py` reproduces all **9 figures (Figures 1–9)**, **6 tables (Tables 1–6)**, and the **9-sheet Supplementary Data Workbook (`04_Supplementary_Tables.xlsx`)** corresponding to the submitted *In Silico Pharmacology* manuscript (`e5855479-0e67-427a-a1f1-f43c0e3fc982`). `protocol_b_hepatic_cd36_dpp4/02_figures_and_manuscript_protocol_b.py` regenerates the base static docking figures (Figures 1–5 and pre-MD Figures 6–7) and the earlier pre-MD Solo-Author summary report.
+**Linux / macOS (recommended):**
 
 ```bash
 git clone https://github.com/abdullah-pharmd/CD36-DPP4-Docking-MD.git && cd CD36-DPP4-Docking-MD
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+# Install OpenBabel and AutoDock Vina v1.2.7 via conda-forge (or apt/brew) so `obabel` and `vina` are on PATH:
+# conda install -c conda-forge openbabel autodock-vina
+```
+
+**Windows:** place `vina.exe` (AutoDock Vina v1.2.7) in `scripts/vina.exe` or on `PATH`, and install OpenBabel with `obabel` on `PATH` (or set `OBABEL_EXE`).
+
+**Manuscript version reproduced by this repository:** `protocol_b_hepatic_cd36_dpp4/04_reproduce_submitted_figures_and_tables.py` reproduces all **9 figures (Figures 1–9)**, **6 tables (Tables 1–6)**, and the **9-sheet Supplementary Data Workbook (`04_Supplementary_Tables.xlsx`)** corresponding to the submitted *In Silico Pharmacology* manuscript (under review). `protocol_b_hepatic_cd36_dpp4/02_figures_and_manuscript_protocol_b.py` regenerates the base static docking figures (Figures 1–5 and pre-MD Figures 6–7) and the earlier pre-MD Solo-Author summary report.
+
+```bash
+# 0. Run the automated figure and audit-data smoke test (writes only to a temporary folder)
+pytest -v
 
 # 1. Re-run N=60 PubChem BioAssay bootstrap/scaffold & Val546 altLoc B / 3-seed audits
 python protocol_b_hepatic_cd36_dpp4/03_hardening_audits_protocol_b.py
 
-# 2. Regenerate submitted In Silico Pharmacology (MSID e5855479) Figures 1-9, Tables 1-6, and 9-sheet Supplementary Workbook
+# 2. Regenerate submitted In Silico Pharmacology Figures 1-9, Tables 1-6, and 9-sheet Supplementary Workbook
 python protocol_b_hepatic_cd36_dpp4/04_reproduce_submitted_figures_and_tables.py
 
 # 3. Regenerate Graphical Abstract
